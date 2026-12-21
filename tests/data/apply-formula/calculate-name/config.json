@@ -1,0 +1,4 @@
+{
+    "input_sources": {"input": "prior-task.output"},
+    "parameters": {"column_name": "email", "formula": "firstname + '.' + lastname + domain"}
+}

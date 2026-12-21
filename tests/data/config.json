@@ -1,0 +1,6 @@
+{
+    "sources":
+    [
+            { "name": "input", "uri": "input.json"}
+    ]
+}

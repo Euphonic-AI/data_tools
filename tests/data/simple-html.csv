@@ -1,0 +1,16 @@
+output,
+"#Markdown Table
+| Name | Age |
+|------|-----|
+| John | 25  |
+| Jane | 22  |
+",
+"# Instructions 
+## Category I 
+- [ ] Task 1
+- [ ] Task 2 
+## Category II 
+- [ ] Task 3
+- [ ] Task 4
+",
+"[image](/images/calendar.svg)\n",

@@ -1,0 +1,138 @@
+email,subscriber_state,sequence_number,event_name,event_organizer,event_type,event_description,external_account_id,external_event_id
+Ava.Harris@org021.example.com,attend,1.0,email_open,John Doe,engagement,"The lead opens an email, usually tracked via a pixel load.",acc_001,evt_001
+Asher.Turner@org059.example.com,compete,1.0,link_click,John Doe,engagement,"The lead clicks a link or CTA in the email, showing deeper interest.",acc_002,evt_002
+Violet.Mitchell@org068.example.com,compete,1.0,unsubscribe,John Doe,disengagement,"The lead unsubscribes from the email list, signaling disengagement.",acc_003,evt_003
+Dylan.Cruz@org038.example.com,register,1.0,email_reply,John Doe,engagement,"The lead replies to the email, indicating high interest or engagement.",acc_004,evt_004
+Matthew.Jimenez@org078.example.com,register,1.0,bounce,John Doe,delivery_issue,The email fails to deliver to the lead's inbox due to a hard or soft bounce.,acc_005,evt_005
+Paisley.Anderson@org001.example.com,compete,1.0,marked_as_spam,John Doe,disengagement,"The lead marks the email as spam, negatively affecting sender reputation.",acc_006,evt_006
+Willow.Ramos@org055.example.com,register,1.0,forward_to_friend,John Doe,engagement,"The lead forwards the email to a friend, showing the content is valuable.",acc_007,evt_007
+Isaac.Hall@org045.example.com,compete,1.0,form_submission,John Doe,conversion,The lead clicks a link and submits a form on a landing page connected to the email.,acc_008,evt_008
+Lucy.Cox@org003.example.com,cancel,1.0,content_download,John Doe,conversion,"The lead clicks through the email and downloads gated content, such as an eBook or whitepaper.",acc_009,evt_009
+Eleanor.James@org094.example.com,cancel,1.0,social_share,John Doe,engagement,"The lead shares the email on social media, extending the email’s reach.",acc_010,evt_010
+Joshua.Ruiz@org007.example.com,attend,1.0,email_open,John Doe,engagement,"The lead opens an email, usually tracked via a pixel load.",acc_001,evt_001
+Stella.White@org041.example.com,compete,1.0,link_click,John Doe,engagement,"The lead clicks a link or CTA in the email, showing deeper interest.",acc_002,evt_002
+John.Allen@org100.example.com,compete,1.0,unsubscribe,John Doe,disengagement,"The lead unsubscribes from the email list, signaling disengagement.",acc_003,evt_003
+Caleb.Hill@org063.example.com,compete,1.0,email_reply,John Doe,engagement,"The lead replies to the email, indicating high interest or engagement.",acc_004,evt_004
+Daniel.Alvarez@org027.example.com,register,1.0,bounce,John Doe,delivery_issue,The email fails to deliver to the lead's inbox due to a hard or soft bounce.,acc_005,evt_005
+Benjamin.Long@org032.example.com,compete,1.0,marked_as_spam,John Doe,disengagement,"The lead marks the email as spam, negatively affecting sender reputation.",acc_006,evt_006
+Abigail.Adams@org084.example.com,attend,1.0,forward_to_friend,John Doe,engagement,"The lead forwards the email to a friend, showing the content is valuable.",acc_007,evt_007
+William.Torres@org083.example.com,cancel,1.0,form_submission,John Doe,conversion,The lead clicks a link and submits a form on a landing page connected to the email.,acc_008,evt_008
+Thomas.Thomas@org066.example.com,register,1.0,content_download,John Doe,conversion,"The lead clicks through the email and downloads gated content, such as an eBook or whitepaper.",acc_009,evt_009
+Nathaniel.Walker@org051.example.com,attend,1.0,social_share,John Doe,engagement,"The lead shares the email on social media, extending the email’s reach.",acc_010,evt_010
+Anthony.Baker@org057.example.com,register,1.0,email_open,John Doe,engagement,"The lead opens an email, usually tracked via a pixel load.",acc_001,evt_001
+Adam.Rivera@org056.example.com,cancel,1.0,link_click,John Doe,engagement,"The lead clicks a link or CTA in the email, showing deeper interest.",acc_002,evt_002
+Luna.Peterson@org098.example.com,cancel,1.0,unsubscribe,John Doe,disengagement,"The lead unsubscribes from the email list, signaling disengagement.",acc_003,evt_003
+Scarlett.Ross@org036.example.com,register,1.0,email_reply,John Doe,engagement,"The lead replies to the email, indicating high interest or engagement.",acc_004,evt_004
+Naomi.Gonzalez@org050.example.com,cancel,1.0,bounce,John Doe,delivery_issue,The email fails to deliver to the lead's inbox due to a hard or soft bounce.,acc_005,evt_005
+Ethan.Patel@org060.example.com,compete,1.0,marked_as_spam,John Doe,disengagement,"The lead marks the email as spam, negatively affecting sender reputation.",acc_006,evt_006
+David.Sanchez@org087.example.com,compete,1.0,forward_to_friend,John Doe,engagement,"The lead forwards the email to a friend, showing the content is valuable.",acc_007,evt_007
+Henry.Perez@org022.example.com,register,1.0,form_submission,John Doe,conversion,The lead clicks a link and submits a form on a landing page connected to the email.,acc_008,evt_008
+Oliver.Brown@org048.example.com,cancel,1.0,content_download,John Doe,conversion,"The lead clicks through the email and downloads gated content, such as an eBook or whitepaper.",acc_009,evt_009
+Joseph.Diaz@org033.example.com,compete,1.0,social_share,John Doe,engagement,"The lead shares the email on social media, extending the email’s reach.",acc_010,evt_010
+Sophia.Wilson@org040.example.com,register,1.0,email_open,John Doe,engagement,"The lead opens an email, usually tracked via a pixel load.",acc_001,evt_001
+Hannah.Gray@org030.example.com,compete,1.0,link_click,John Doe,engagement,"The lead clicks a link or CTA in the email, showing deeper interest.",acc_002,evt_002
+Jackson.Howard@org070.example.com,compete,1.0,unsubscribe,John Doe,disengagement,"The lead unsubscribes from the email list, signaling disengagement.",acc_003,evt_003
+Layla.Williams@org005.example.com,cancel,1.0,email_reply,John Doe,engagement,"The lead replies to the email, indicating high interest or engagement.",acc_004,evt_004
+Ezra.Robinson@org071.example.com,register,1.0,bounce,John Doe,delivery_issue,The email fails to deliver to the lead's inbox due to a hard or soft bounce.,acc_005,evt_005
+Hazel.Flores@org067.example.com,attend,1.0,marked_as_spam,John Doe,disengagement,"The lead marks the email as spam, negatively affecting sender reputation.",acc_006,evt_006
+Emma.Johnson@org008.example.com,register,1.0,forward_to_friend,John Doe,engagement,"The lead forwards the email to a friend, showing the content is valuable.",acc_007,evt_007
+Skylar.Chavez@org024.example.com,register,1.0,form_submission,John Doe,conversion,The lead clicks a link and submits a form on a landing page connected to the email.,acc_008,evt_008
+Alexander.Nguyen@org076.example.com,cancel,1.0,content_download,John Doe,conversion,"The lead clicks through the email and downloads gated content, such as an eBook or whitepaper.",acc_009,evt_009
+Nora.Brooks@org086.example.com,register,1.0,social_share,John Doe,engagement,"The lead shares the email on social media, extending the email’s reach.",acc_010,evt_010
+Logan.Smith@org088.example.com,attend,1.0,email_open,John Doe,engagement,"The lead opens an email, usually tracked via a pixel load.",acc_001,evt_001
+Bella.Rogers@org096.example.com,cancel,1.0,link_click,John Doe,engagement,"The lead clicks a link or CTA in the email, showing deeper interest.",acc_002,evt_002
+Aiden.Kelly@org047.example.com,compete,2.0,unsubscribe,John Doe,disengagement,"The lead unsubscribes from the email list, signaling disengagement.",acc_003,evt_003
+Addison.Hughes@org064.example.com,compete,2.0,email_reply,John Doe,engagement,"The lead replies to the email, indicating high interest or engagement.",acc_004,evt_004
+Emily.Thompson@org072.example.com,compete,2.0,bounce,John Doe,delivery_issue,The email fails to deliver to the lead's inbox due to a hard or soft bounce.,acc_005,evt_005
+Lucas.Ramirez@org073.example.com,compete,2.0,marked_as_spam,John Doe,disengagement,"The lead marks the email as spam, negatively affecting sender reputation.",acc_006,evt_006
+Chloe.King@org002.example.com,cancel,2.0,forward_to_friend,John Doe,engagement,"The lead forwards the email to a friend, showing the content is valuable.",acc_007,evt_007
+Violet.Mitchell@org068.example.com,compete,2.0,form_submission,John Doe,conversion,The lead clicks a link and submits a form on a landing page connected to the email.,acc_008,evt_008
+Dylan.Cruz@org038.example.com,register,2.0,content_download,John Doe,conversion,"The lead clicks through the email and downloads gated content, such as an eBook or whitepaper.",acc_009,evt_009
+Mila.Murphy@org044.example.com,cancel,2.0,social_share,John Doe,engagement,"The lead shares the email on social media, extending the email’s reach.",acc_010,evt_010
+Christopher.Garcia@org053.example.com,attend,2.0,email_open,John Doe,engagement,"The lead opens an email, usually tracked via a pixel load.",acc_001,evt_001
+Ryan.Moore@org091.example.com,register,2.0,link_click,John Doe,engagement,"The lead clicks a link or CTA in the email, showing deeper interest.",acc_002,evt_002
+Willow.Ramos@org055.example.com,register,2.0,unsubscribe,John Doe,disengagement,"The lead unsubscribes from the email list, signaling disengagement.",acc_003,evt_003
+Grace.Reyes@org028.example.com,compete,2.0,email_reply,John Doe,engagement,"The lead replies to the email, indicating high interest or engagement.",acc_004,evt_004
+Joshua.Ruiz@org007.example.com,attend,2.0,bounce,John Doe,delivery_issue,The email fails to deliver to the lead's inbox due to a hard or soft bounce.,acc_005,evt_005
+Stella.White@org041.example.com,compete,2.0,marked_as_spam,John Doe,disengagement,"The lead marks the email as spam, negatively affecting sender reputation.",acc_006,evt_006
+Madison.Jackson@org092.example.com,compete,2.0,forward_to_friend,John Doe,engagement,"The lead forwards the email to a friend, showing the content is valuable.",acc_007,evt_007
+Avery.Gutierrez@org010.example.com,register,2.0,form_submission,John Doe,conversion,The lead clicks a link and submits a form on a landing page connected to the email.,acc_008,evt_008
+Zoe.Stewart@org081.example.com,cancel,2.0,content_download,John Doe,conversion,"The lead clicks through the email and downloads gated content, such as an eBook or whitepaper.",acc_009,evt_009
+Ella.Parker@org079.example.com,cancel,2.0,social_share,John Doe,engagement,"The lead shares the email on social media, extending the email’s reach.",acc_010,evt_010
+Caleb.Hill@org063.example.com,compete,2.0,email_open,John Doe,engagement,"The lead opens an email, usually tracked via a pixel load.",acc_001,evt_001
+Savannah.Bailey@org065.example.com,cancel,2.0,link_click,John Doe,engagement,"The lead clicks a link or CTA in the email, showing deeper interest.",acc_002,evt_002
+Benjamin.Long@org032.example.com,compete,2.0,unsubscribe,John Doe,disengagement,"The lead unsubscribes from the email list, signaling disengagement.",acc_003,evt_003
+Ellie.Kim@org031.example.com,register,2.0,email_reply,John Doe,engagement,"The lead replies to the email, indicating high interest or engagement.",acc_004,evt_004
+Mason.Scott@org093.example.com,register,2.0,bounce,John Doe,delivery_issue,The email fails to deliver to the lead's inbox due to a hard or soft bounce.,acc_005,evt_005
+Brooklyn.Wood@org037.example.com,cancel,2.0,marked_as_spam,John Doe,disengagement,"The lead marks the email as spam, negatively affecting sender reputation.",acc_006,evt_006
+Carter.Edwards@org004.example.com,register,2.0,forward_to_friend,John Doe,engagement,"The lead forwards the email to a friend, showing the content is valuable.",acc_007,evt_007
+Harper.Gomez@org051.example.com,register,2.0,form_submission,John Doe,conversion,The lead clicks a link and submits a form on a landing page connected to the email.,acc_008,evt_008
+Anthony.Baker@org057.example.com,register,2.0,content_download,John Doe,conversion,"The lead clicks through the email and downloads gated content, such as an eBook or whitepaper.",acc_009,evt_009
+Adam.Rivera@org056.example.com,cancel,2.0,social_share,John Doe,engagement,"The lead shares the email on social media, extending the email’s reach.",acc_010,evt_010
+Luna.Peterson@org098.example.com,cancel,2.0,email_open,John Doe,engagement,"The lead opens an email, usually tracked via a pixel load.",acc_001,evt_001
+Naomi.Gonzalez@org050.example.com,cancel,2.0,link_click,John Doe,engagement,"The lead clicks a link or CTA in the email, showing deeper interest.",acc_002,evt_002
+Riley.Castillo@org052.example.com,register,2.0,unsubscribe,John Doe,disengagement,"The lead unsubscribes from the email list, signaling disengagement.",acc_003,evt_003
+Henry.Perez@org022.example.com,register,2.0,email_reply,John Doe,engagement,"The lead replies to the email, indicating high interest or engagement.",acc_004,evt_004
+Oliver.Brown@org048.example.com,cancel,2.0,bounce,John Doe,delivery_issue,The email fails to deliver to the lead's inbox due to a hard or soft bounce.,acc_005,evt_005
+Joseph.Diaz@org033.example.com,compete,2.0,marked_as_spam,John Doe,disengagement,"The lead marks the email as spam, negatively affecting sender reputation.",acc_006,evt_006
+Hannah.Gray@org030.example.com,compete,2.0,forward_to_friend,John Doe,engagement,"The lead forwards the email to a friend, showing the content is valuable.",acc_007,evt_007
+Jackson.Howard@org070.example.com,compete,2.0,form_submission,John Doe,conversion,The lead clicks a link and submits a form on a landing page connected to the email.,acc_008,evt_008
+Owen.Nelson@org023.example.com,cancel,2.0,content_download,John Doe,conversion,"The lead clicks through the email and downloads gated content, such as an eBook or whitepaper.",acc_009,evt_009
+Ezra.Robinson@org071.example.com,register,2.0,social_share,John Doe,engagement,"The lead shares the email on social media, extending the email’s reach.",acc_010,evt_010
+Liam.Jones@org020.example.com,cancel,2.0,email_open,John Doe,engagement,"The lead opens an email, usually tracked via a pixel load.",acc_001,evt_001
+Emma.Johnson@org008.example.com,register,2.0,link_click,John Doe,engagement,"The lead clicks a link or CTA in the email, showing deeper interest.",acc_002,evt_002
+Skylar.Chavez@org024.example.com,register,2.0,unsubscribe,John Doe,disengagement,"The lead unsubscribes from the email list, signaling disengagement.",acc_003,evt_003
+Victoria.Hernandez@org062.example.com,register,2.0,email_reply,John Doe,engagement,"The lead replies to the email, indicating high interest or engagement.",acc_004,evt_004
+Alexander.Nguyen@org076.example.com,cancel,2.0,bounce,John Doe,delivery_issue,The email fails to deliver to the lead's inbox due to a hard or soft bounce.,acc_005,evt_005
+James.Watson@org042.example.com,cancel,2.0,marked_as_spam,John Doe,disengagement,"The lead marks the email as spam, negatively affecting sender reputation.",acc_006,evt_006
+Isabella.Morris@org014.example.com,compete,2.0,forward_to_friend,John Doe,engagement,"The lead forwards the email to a friend, showing the content is valuable.",acc_007,evt_007
+Leo.Lee@org099.example.com,register,2.0,form_submission,John Doe,conversion,The lead clicks a link and submits a form on a landing page connected to the email.,acc_008,evt_008
+Logan.Smith@org088.example.com,attend,2.0,content_download,John Doe,conversion,"The lead clicks through the email and downloads gated content, such as an eBook or whitepaper.",acc_009,evt_009
+Luke.Lopez@org090.example.com,register,2.0,social_share,John Doe,engagement,"The lead shares the email on social media, extending the email’s reach.",acc_010,evt_010
+Aiden.Kelly@org047.example.com,compete,3.0,email_open,John Doe,engagement,"The lead opens an email, usually tracked via a pixel load.",acc_001,evt_001
+Addison.Hughes@org064.example.com,compete,3.0,link_click,John Doe,engagement,"The lead clicks a link or CTA in the email, showing deeper interest.",acc_002,evt_002
+Emily.Thompson@org072.example.com,compete,3.0,unsubscribe,John Doe,disengagement,"The lead unsubscribes from the email list, signaling disengagement.",acc_003,evt_003
+Asher.Turner@org059.example.com,compete,3.0,email_reply,John Doe,engagement,"The lead replies to the email, indicating high interest or engagement.",acc_004,evt_004
+Levi.Foster@org054.example.com,cancel,3.0,bounce,John Doe,delivery_issue,The email fails to deliver to the lead's inbox due to a hard or soft bounce.,acc_005,evt_005
+Caroline.Reed@org035.example.com,attend,3.0,marked_as_spam,John Doe,disengagement,"The lead marks the email as spam, negatively affecting sender reputation.",acc_006,evt_006
+Matthew.Jimenez@org078.example.com,register,3.0,forward_to_friend,John Doe,engagement,"The lead forwards the email to a friend, showing the content is valuable.",acc_007,evt_007
+Michael.Richardson@org018.example.com,attend,3.0,form_submission,John Doe,conversion,The lead clicks a link and submits a form on a landing page connected to the email.,acc_008,evt_008
+Ryan.Moore@org091.example.com,register,3.0,content_download,John Doe,conversion,"The lead clicks through the email and downloads gated content, such as an eBook or whitepaper.",acc_009,evt_009
+Eleanor.James@org094.example.com,cancel,3.0,social_share,John Doe,engagement,"The lead shares the email on social media, extending the email’s reach.",acc_010,evt_010
+Mateo.Green@org069.example.com,cancel,3.0,nan,nan,nan,nan,nan,nan
+Elizabeth.Young@org013.example.com,register,3.0,nan,nan,nan,nan,nan,nan
+Charlotte.Rodriguez@org095.example.com,compete,3.0,nan,nan,nan,nan,nan,nan
+John.Allen@org100.example.com,compete,3.0,nan,nan,nan,nan,nan,nan
+Zoe.Stewart@org081.example.com,cancel,3.0,nan,nan,nan,nan,nan,nan
+Lily.Mendoza@org089.example.com,compete,3.0,nan,nan,nan,nan,nan,nan
+Daniel.Alvarez@org027.example.com,register,3.0,nan,nan,nan,nan,nan,nan
+Jacob.Evans@org082.example.com,cancel,3.0,nan,nan,nan,nan,nan,nan
+Savannah.Bailey@org065.example.com,cancel,3.0,nan,nan,nan,nan,nan,nan
+Nathan.Miller@org061.example.com,compete,3.0,nan,nan,nan,nan,nan,nan
+Serenity.Martinez@org077.example.com,compete,3.0,nan,nan,nan,nan,nan,nan
+Abigail.Adams@org084.example.com,attend,3.0,nan,nan,nan,nan,nan,nan
+William.Torres@org083.example.com,cancel,3.0,nan,nan,nan,nan,nan,nan
+Thomas.Thomas@org066.example.com,register,3.0,nan,nan,nan,nan,nan,nan
+Mason.Scott@org093.example.com,register,3.0,nan,nan,nan,nan,nan,nan
+Brooklyn.Wood@org037.example.com,cancel,3.0,nan,nan,nan,nan,nan,nan
+Jack.Sanders@org046.example.com,attend,3.0,nan,nan,nan,nan,nan,nan
+Anthony.Baker@org057.example.com,register,3.0,nan,nan,nan,nan,nan,nan
+Adam.Rivera@org056.example.com,cancel,3.0,nan,nan,nan,nan,nan,nan
+Naomi.Gonzalez@org050.example.com,cancel,3.0,nan,nan,nan,nan,nan,nan
+Hudson.Roberts@org011.example.com,compete,3.0,nan,nan,nan,nan,nan,nan
+Peyton.Cooper@org015.example.com,register,3.0,nan,nan,nan,nan,nan,nan
+Olivia.Bennett@org085.example.com,compete,3.0,nan,nan,nan,nan,nan,nan
+Mia.Price@org006.example.com,compete,3.0,nan,nan,nan,nan,nan,nan
+Oliver.Brown@org048.example.com,cancel,3.0,nan,nan,nan,nan,nan,nan
+Joseph.Diaz@org033.example.com,compete,3.0,nan,nan,nan,nan,nan,nan
+Sophia.Wilson@org040.example.com,register,3.0,nan,nan,nan,nan,nan,nan
+Owen.Nelson@org023.example.com,cancel,3.0,nan,nan,nan,nan,nan,nan
+Layla.Williams@org005.example.com,cancel,3.0,nan,nan,nan,nan,nan,nan
+Ezra.Robinson@org071.example.com,register,3.0,nan,nan,nan,nan,nan,nan
+Emma.Johnson@org008.example.com,register,3.0,nan,nan,nan,nan,nan,nan
+Skylar.Chavez@org024.example.com,register,3.0,nan,nan,nan,nan,nan,nan
+Alexander.Nguyen@org076.example.com,cancel,3.0,nan,nan,nan,nan,nan,nan
+Nora.Brooks@org086.example.com,register,3.0,nan,nan,nan,nan,nan,nan
+James.Watson@org042.example.com,cancel,3.0,nan,nan,nan,nan,nan,nan
+Luke.Lopez@org090.example.com,register,3.0,nan,nan,nan,nan,nan,nan
+Bella.Rogers@org096.example.com,cancel,3.0,nan,nan,nan,nan,nan,nan

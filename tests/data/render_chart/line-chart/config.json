@@ -1,0 +1,4 @@
+{
+    "input_sources": {"input": "prior-task.simple-chart"},
+    "parameters": {"output_format": "line", "x_column_name": "x"}
+}

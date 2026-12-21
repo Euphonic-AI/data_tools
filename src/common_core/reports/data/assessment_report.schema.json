@@ -1,0 +1,44 @@
+{
+  "type": "object",
+  "properties": {
+    "report_layout": {
+      "type": "string",
+      "enum": ["assessment_report"]
+    },
+    "report_name": {
+      "type": "string"
+    },
+    "report_sections": {
+      "type": "object",
+      "properties": {
+        "executive_summary": { "type": "string" },
+        "data_insights": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "deep_dive_insights": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "observation": { "type": "string" },
+              "business_impact": { "type": "string" },
+              "suggested_segmentation": { "type": "string" },
+              "scenario_hypothesis": { "type": "string" },
+              "hypothesis_id": { "type": "string" }
+            }
+          }
+        },
+        "data_quality_risks_details": {
+          "type": "array"
+        },
+        "reviewed_target_variables": {
+          "type": "array"
+        }
+      },
+      "required": ["executive_summary"]
+    }
+  },
+  "required": ["report_layout", "report_name", "report_sections"]
+}

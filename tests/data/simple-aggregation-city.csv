@@ -1,0 +1,5 @@
+zipcode,city,state,income,customer_id
+10001,New York,NY,50000,1
+10002,New York,NY,60000,2
+10003,New York,NY,70000,3
+20001,Washington,DC,80000,4

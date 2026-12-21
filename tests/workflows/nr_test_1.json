@@ -1,0 +1,1660 @@
+[
+    {
+        "id": "d757de11efa0768a",
+        "type": "subflow",
+        "name": "export_output_artifacts",
+        "info": "",
+        "category": "Euphonic AI",
+        "in": [
+            {
+                "x": 140,
+                "y": 100,
+                "wires": [
+                    {
+                        "id": "7f4458f67e79880b"
+                    },
+                    {
+                        "id": "83a7a12dcc7521e9"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 1200,
+                "y": 460,
+                "wires": [
+                    {
+                        "id": "660388636906f7f2",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [
+            {
+                "name": "NODE_NAME",
+                "type": "str",
+                "value": ""
+            },
+            {
+                "name": "input_sources",
+                "type": "json",
+                "value": "null"
+            }
+        ],
+        "meta": {},
+        "color": "#87A980",
+        "status": {
+            "x": 1240,
+            "y": 180,
+            "wires": [
+                {
+                    "id": "7f4458f67e79880b",
+                    "port": 0
+                },
+                {
+                    "id": "f4954ff45797c7f5",
+                    "port": 0
+                },
+                {
+                    "id": "3b01370273e918d2",
+                    "port": 0
+                }
+            ]
+        }
+    },
+    {
+        "id": "f27fa0a3d5dfe581",
+        "type": "debug",
+        "z": "d757de11efa0768a",
+        "name": "Join",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 670,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "7f4458f67e79880b",
+        "type": "function",
+        "z": "d757de11efa0768a",
+        "name": "Set Wait",
+        "func": "msg.payload = {fill:\"gray\",shape:\"dot\",text:\"waiting...\"};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1020,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3b01370273e918d2",
+        "type": "function",
+        "z": "d757de11efa0768a",
+        "name": "Set Good",
+        "func": "msg.payload = {fill:\"green\",shape:\"dot\",text:\"completed\"};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1020,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "149cc3f1dd65f777",
+        "type": "catch",
+        "z": "d757de11efa0768a",
+        "name": "",
+        "scope": null,
+        "uncaught": false,
+        "x": 840,
+        "y": 180,
+        "wires": [
+            [
+                "f4954ff45797c7f5"
+            ]
+        ]
+    },
+    {
+        "id": "f4954ff45797c7f5",
+        "type": "function",
+        "z": "d757de11efa0768a",
+        "name": "Set Error",
+        "func": "msg.payload = {fill:\"red\",shape:\"dot\",text:\"Error\"};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1020,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "660388636906f7f2",
+        "type": "function",
+        "z": "d757de11efa0768a",
+        "name": "End",
+        "func": "msg.topic = env.get(\"NODE_NAME\")\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1010,
+        "y": 460,
+        "wires": [
+            [
+                "3b01370273e918d2"
+            ]
+        ]
+    },
+    {
+        "id": "ce5b4cfe6a7116a9",
+        "type": "function",
+        "z": "d757de11efa0768a",
+        "name": "Set Node Config",
+        "func": "let config = {\n    \"input_sources\": env.get(\"input_sources\"),\n    \"parameters\": {}\n}\nlet nodePayload = {\n    \"config\": config,\n    \"message\": msg.payload\n}\n\nmsg.payload = nodePayload;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 280,
+        "wires": [
+            [
+                "3b29ca7c37c525f9"
+            ]
+        ]
+    },
+    {
+        "id": "ea1b435fa9bf637d",
+        "type": "switch",
+        "z": "d757de11efa0768a",
+        "name": "",
+        "property": "payload.metadata.execution_status",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "success",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "error",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 850,
+        "y": 460,
+        "wires": [
+            [
+                "660388636906f7f2"
+            ],
+            [
+                "f4954ff45797c7f5"
+            ]
+        ]
+    },
+    {
+        "id": "3b29ca7c37c525f9",
+        "type": "change",
+        "z": "d757de11efa0768a",
+        "name": "Set Node Type",
+        "rules": [
+            {
+                "t": "set",
+                "p": "NODE_TYPE",
+                "pt": "msg",
+                "to": "export_output_artifacts",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 360,
+        "y": 340,
+        "wires": [
+            [
+                "3016d6dc6e585c08",
+                "7c8678a2770e0474"
+            ]
+        ]
+    },
+    {
+        "id": "3016d6dc6e585c08",
+        "type": "subflow:623f428aba08aeb5",
+        "z": "d757de11efa0768a",
+        "name": "",
+        "x": 515,
+        "y": 340,
+        "wires": [
+            [
+                "ea1b435fa9bf637d"
+            ]
+        ],
+        "l": false
+    },
+    {
+        "id": "83a7a12dcc7521e9",
+        "type": "subflow:8335f2ce960552ef",
+        "z": "d757de11efa0768a",
+        "name": "",
+        "x": 275,
+        "y": 180,
+        "wires": [
+            [
+                "ce5b4cfe6a7116a9"
+            ]
+        ],
+        "l": false
+    },
+    {
+        "id": "7c8678a2770e0474",
+        "type": "file",
+        "z": "d757de11efa0768a",
+        "name": "",
+        "filename": "/data/tmp/output.json",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": false,
+        "overwriteFile": "true",
+        "encoding": "none",
+        "x": 680,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c2e0f0f711669e43",
+        "type": "subflow",
+        "name": "transform_apply_formula",
+        "info": "",
+        "category": "Euphonic AI",
+        "in": [
+            {
+                "x": 60,
+                "y": 60,
+                "wires": [
+                    {
+                        "id": "1e5d3cd6b6d9bdbc"
+                    },
+                    {
+                        "id": "5df79285e368a11c"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 1280,
+                "y": 420,
+                "wires": [
+                    {
+                        "id": "ba0e37c3ea524c1e",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [
+            {
+                "name": "NODE_NAME",
+                "type": "str",
+                "value": ""
+            },
+            {
+                "name": "input_sources",
+                "type": "json",
+                "value": "null"
+            },
+            {
+                "name": "dataframe_column_name",
+                "type": "str",
+                "value": "",
+                "ui": {
+                    "label": {
+                        "en-US": "Column Name"
+                    },
+                    "type": "input",
+                    "opts": {
+                        "types": [
+                            "str",
+                            "num",
+                            "bool",
+                            "json",
+                            "bin",
+                            "env",
+                            "conf-types"
+                        ]
+                    }
+                }
+            },
+            {
+                "name": "dataframe_formula",
+                "type": "str",
+                "value": "",
+                "ui": {
+                    "label": {
+                        "en-US": "Formula"
+                    },
+                    "type": "input",
+                    "opts": {
+                        "types": [
+                            "str",
+                            "num",
+                            "bool",
+                            "json",
+                            "bin",
+                            "env",
+                            "conf-types"
+                        ]
+                    }
+                }
+            },
+            {
+                "name": "dataframe_formula_list",
+                "type": "json",
+                "value": "null"
+            },
+            {
+                "name": "dataframe_ignore_errors_bool",
+                "type": "str",
+                "value": "",
+                "ui": {
+                    "icon": "font-awesome/fa-adjust",
+                    "label": {
+                        "en-US": "Ignore Errors"
+                    },
+                    "type": "input",
+                    "opts": {
+                        "types": [
+                            "str",
+                            "num",
+                            "bool",
+                            "json",
+                            "bin",
+                            "env",
+                            "conf-types"
+                        ]
+                    }
+                }
+            }
+        ],
+        "meta": {},
+        "color": "#87A980",
+        "icon": "font-awesome/fa-calculator",
+        "status": {
+            "x": 1280,
+            "y": 80,
+            "wires": [
+                {
+                    "id": "1e5d3cd6b6d9bdbc",
+                    "port": 0
+                },
+                {
+                    "id": "8e51698f0b3ee6ab",
+                    "port": 0
+                },
+                {
+                    "id": "24daae7bc4848cab",
+                    "port": 0
+                }
+            ]
+        }
+    },
+    {
+        "id": "1e5d3cd6b6d9bdbc",
+        "type": "function",
+        "z": "c2e0f0f711669e43",
+        "name": "Set Wait",
+        "func": "msg.payload = {fill:\"gray\",shape:\"dot\",text:\"waiting...\"};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 60,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "24daae7bc4848cab",
+        "type": "function",
+        "z": "c2e0f0f711669e43",
+        "name": "Set Good",
+        "func": "msg.payload = {fill:\"green\",shape:\"dot\",text:\"completed\"};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "7874a13683b5e207",
+        "type": "catch",
+        "z": "c2e0f0f711669e43",
+        "name": "",
+        "scope": null,
+        "uncaught": false,
+        "x": 820,
+        "y": 120,
+        "wires": [
+            [
+                "8e51698f0b3ee6ab"
+            ]
+        ]
+    },
+    {
+        "id": "8e51698f0b3ee6ab",
+        "type": "function",
+        "z": "c2e0f0f711669e43",
+        "name": "Set Error",
+        "func": "msg.payload = {fill:\"red\",shape:\"dot\",text:\"Error\"};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ba0e37c3ea524c1e",
+        "type": "function",
+        "z": "c2e0f0f711669e43",
+        "name": "End",
+        "func": "msg.topic = env.get(\"NODE_NAME\")\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 990,
+        "y": 400,
+        "wires": [
+            [
+                "24daae7bc4848cab"
+            ]
+        ]
+    },
+    {
+        "id": "a4423bd5a10b33ba",
+        "type": "function",
+        "z": "c2e0f0f711669e43",
+        "name": "Set Node Config",
+        "func": "let config = {\n    \"input_sources\": env.get(\"input_sources\"),\n    \"parameters\": {}\n};\n//optional parameters\nif (env.get(\"dataframe_ignore_errors_bool\")) {\n    config.parameters[\"dataframe_ignore_errors_bool\"] = env.get(\"dataframe_ignore_errors_bool\")\n};\nif (env.get(\"dataframe_column_name\")) {\n    config.parameters[\"dataframe_column_name\"] = env.get(\"dataframe_column_name\")\n};\nif (env.get(\"dataframe_formula\")) {\n    config.parameters[\"dataframe_formula\"] = env.get(\"dataframe_formula\")\n};\nif (env.get(\"dataframe_formula_list\")) {\n    config.parameters[\"dataframe_formula_list\"] = env.get(\"dataframe_formula_list\")\n};\n\nlet nodePayload = {\n    \"config\": config,\n    \"message\": msg.payload\n}\n\nmsg.payload = nodePayload;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 220,
+        "wires": [
+            [
+                "94e4969fce4034b7"
+            ]
+        ]
+    },
+    {
+        "id": "0d29d56b7bf39564",
+        "type": "switch",
+        "z": "c2e0f0f711669e43",
+        "name": "",
+        "property": "payload.metadata.execution_status",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "success",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "error",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 830,
+        "y": 400,
+        "wires": [
+            [
+                "ba0e37c3ea524c1e"
+            ],
+            [
+                "8e51698f0b3ee6ab"
+            ]
+        ]
+    },
+    {
+        "id": "94e4969fce4034b7",
+        "type": "change",
+        "z": "c2e0f0f711669e43",
+        "name": "Set Node Type",
+        "rules": [
+            {
+                "t": "set",
+                "p": "NODE_TYPE",
+                "pt": "msg",
+                "to": "transform_apply_formula",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 340,
+        "y": 280,
+        "wires": [
+            [
+                "d0eaa4c36a8dc0d1"
+            ]
+        ]
+    },
+    {
+        "id": "d0eaa4c36a8dc0d1",
+        "type": "subflow:623f428aba08aeb5",
+        "z": "c2e0f0f711669e43",
+        "name": "",
+        "x": 495,
+        "y": 280,
+        "wires": [
+            [
+                "0d29d56b7bf39564"
+            ]
+        ],
+        "l": false
+    },
+    {
+        "id": "5df79285e368a11c",
+        "type": "subflow:8335f2ce960552ef",
+        "z": "c2e0f0f711669e43",
+        "name": "",
+        "x": 255,
+        "y": 120,
+        "wires": [
+            [
+                "a4423bd5a10b33ba"
+            ]
+        ],
+        "l": false
+    },
+    {
+        "id": "8335f2ce960552ef",
+        "type": "subflow",
+        "name": "CONNECTION_HANDLER",
+        "info": "",
+        "category": "Foundation",
+        "in": [
+            {
+                "x": 60,
+                "y": 80,
+                "wires": [
+                    {
+                        "id": "c29d58ab4db402bd"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 1060,
+                "y": 140,
+                "wires": [
+                    {
+                        "id": "969454b028855bd7",
+                        "port": 0
+                    },
+                    {
+                        "id": "ac0da4cc90fa4a2a",
+                        "port": 0
+                    },
+                    {
+                        "id": "c3b911db7e5602e8",
+                        "port": 0
+                    },
+                    {
+                        "id": "73c792fd78e32509",
+                        "port": 0
+                    },
+                    {
+                        "id": "28545dfaa015dac3",
+                        "port": 0
+                    },
+                    {
+                        "id": "009e8f8dbc705f02",
+                        "port": 0
+                    },
+                    {
+                        "id": "44477e932d7a88b5",
+                        "port": 0
+                    },
+                    {
+                        "id": "52feea76e84f0fe8",
+                        "port": 0
+                    },
+                    {
+                        "id": "bb1981cc94e7fcbf",
+                        "port": 0
+                    },
+                    {
+                        "id": "d7edd2c8f43957fb",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [
+            {
+                "name": "EXPECTED_CONNECTIONS",
+                "type": "str",
+                "value": "1"
+            }
+        ],
+        "meta": {},
+        "color": "#C0C0C0",
+        "icon": "font-awesome/fa-circle"
+    },
+    {
+        "id": "c29d58ab4db402bd",
+        "type": "function",
+        "z": "8335f2ce960552ef",
+        "name": "Rename Input Messages Data",
+        "func": "let data = msg.payload.data;\nif (data && typeof data === 'object') {\n    for (let key in data) {\n        if (data.hasOwnProperty(key)) {\n            let value = data[key];\n            msg.payload.metadata['log'] = `Key: ${key}, Value: ${value}`;\n            msg.payload.data[`${msg.topic}.${key}`] = value;\n            delete data[key];\n        }\n    }\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 270,
+        "y": 80,
+        "wires": [
+            [
+                "89d625bf96550e6b"
+            ]
+        ]
+    },
+    {
+        "id": "ac0da4cc90fa4a2a",
+        "type": "join",
+        "z": "8335f2ce960552ef",
+        "name": "",
+        "mode": "custom",
+        "build": "merged",
+        "property": "payload.data",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": false,
+        "timeout": "",
+        "count": "2",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 770,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5c52798859aed3dd",
+        "type": "function",
+        "z": "8335f2ce960552ef",
+        "name": "expected_connections",
+        "func": "msg.connections = env.get(\"EXPECTED_CONNECTIONS\");\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 240,
+        "y": 220,
+        "wires": [
+            [
+                "969454b028855bd7"
+            ]
+        ]
+    },
+    {
+        "id": "969454b028855bd7",
+        "type": "switch",
+        "z": "8335f2ce960552ef",
+        "name": "",
+        "property": "connections",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "1",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "2",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "3",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "4",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "5",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "6",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "7",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "8",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "9",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "10",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 10,
+        "x": 530,
+        "y": 200,
+        "wires": [
+            [],
+            [
+                "ac0da4cc90fa4a2a"
+            ],
+            [
+                "c3b911db7e5602e8"
+            ],
+            [
+                "73c792fd78e32509"
+            ],
+            [
+                "28545dfaa015dac3"
+            ],
+            [
+                "009e8f8dbc705f02"
+            ],
+            [
+                "44477e932d7a88b5"
+            ],
+            [
+                "52feea76e84f0fe8"
+            ],
+            [
+                "bb1981cc94e7fcbf"
+            ],
+            [
+                "d7edd2c8f43957fb"
+            ]
+        ]
+    },
+    {
+        "id": "c3b911db7e5602e8",
+        "type": "join",
+        "z": "8335f2ce960552ef",
+        "name": "",
+        "mode": "custom",
+        "build": "merged",
+        "property": "payload.data",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": false,
+        "timeout": "",
+        "count": "3",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 770,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "73c792fd78e32509",
+        "type": "join",
+        "z": "8335f2ce960552ef",
+        "name": "",
+        "mode": "custom",
+        "build": "merged",
+        "property": "payload.data",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": false,
+        "timeout": "",
+        "count": "4",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 770,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "28545dfaa015dac3",
+        "type": "join",
+        "z": "8335f2ce960552ef",
+        "name": "",
+        "mode": "custom",
+        "build": "merged",
+        "property": "payload.data",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": false,
+        "timeout": "",
+        "count": "5",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 770,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "009e8f8dbc705f02",
+        "type": "join",
+        "z": "8335f2ce960552ef",
+        "name": "",
+        "mode": "custom",
+        "build": "merged",
+        "property": "payload.data",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": false,
+        "timeout": "",
+        "count": "6",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 770,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "44477e932d7a88b5",
+        "type": "join",
+        "z": "8335f2ce960552ef",
+        "name": "",
+        "mode": "custom",
+        "build": "merged",
+        "property": "payload.data",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": false,
+        "timeout": "",
+        "count": "7",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 770,
+        "y": 400,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "52feea76e84f0fe8",
+        "type": "join",
+        "z": "8335f2ce960552ef",
+        "name": "",
+        "mode": "custom",
+        "build": "merged",
+        "property": "payload.data",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": false,
+        "timeout": "",
+        "count": "8",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 770,
+        "y": 440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "bb1981cc94e7fcbf",
+        "type": "join",
+        "z": "8335f2ce960552ef",
+        "name": "",
+        "mode": "custom",
+        "build": "merged",
+        "property": "payload.data",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": false,
+        "timeout": "",
+        "count": "9",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 770,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d7edd2c8f43957fb",
+        "type": "join",
+        "z": "8335f2ce960552ef",
+        "name": "",
+        "mode": "custom",
+        "build": "merged",
+        "property": "payload.data",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": false,
+        "timeout": "",
+        "count": "10",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 770,
+        "y": 520,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "89d625bf96550e6b",
+        "type": "function",
+        "z": "8335f2ce960552ef",
+        "name": "function 2",
+        "func": "if (msg.payload.metadata && msg.payload.metadata.global) {\n    let temp_global = msg.payload.metadata.global;\n    msg.payload.metadata = {};\n    msg.payload.metadata.global = temp_global;\n}\nelse {\n    msg.payload.metadata = {};\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 200,
+        "y": 140,
+        "wires": [
+            [
+                "5c52798859aed3dd"
+            ]
+        ]
+    },
+    {
+        "id": "623f428aba08aeb5",
+        "type": "subflow",
+        "name": "API_REQUEST",
+        "info": "",
+        "category": "Foundation",
+        "in": [
+            {
+                "x": 60,
+                "y": 140,
+                "wires": [
+                    {
+                        "id": "b95ad1103cf609f1"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 520,
+                "y": 200,
+                "wires": [
+                    {
+                        "id": "ba8a4f3d8b922ca6",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [],
+        "meta": {},
+        "color": "#C0C0C0",
+        "icon": "node-red/bridge.svg"
+    },
+    {
+        "id": "b95ad1103cf609f1",
+        "type": "function",
+        "z": "623f428aba08aeb5",
+        "name": "Build URL",
+        "func": "msg.url = env.get(\"API_PROTOCOL\") + \"://\"\n    + env.get(\"API_HOST\") \n    + \":\" + env.get(\"API_PORT\")\n    + \"/\" + env.get(\"API_PATH\")\n    + \"/nodes/\" + msg.NODE_TYPE;\nconsole.log(\"Msg url: \" + msg.url);\nif(msg.payload && msg.payload.config && msg.payload.config.input_sources ==null) {\n    msg.payload.config.input_sources = {};\n    console.log (\"message payload converted to empty dictionary for compatibility with the API.\")\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 200,
+        "y": 140,
+        "wires": [
+            [
+                "fcdf79c6cd9cfe53",
+                "f4276425d63c886f"
+            ]
+        ]
+    },
+    {
+        "id": "fcdf79c6cd9cfe53",
+        "type": "http request",
+        "z": "623f428aba08aeb5",
+        "name": "",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "a50bc710a12c3c9a",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 210,
+        "y": 200,
+        "wires": [
+            [
+                "ba8a4f3d8b922ca6"
+            ]
+        ]
+    },
+    {
+        "id": "ba8a4f3d8b922ca6",
+        "type": "json",
+        "z": "623f428aba08aeb5",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 390,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f4276425d63c886f",
+        "type": "file",
+        "z": "623f428aba08aeb5",
+        "name": "",
+        "filename": "/tmp/debug.txt",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": false,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 460,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "bb62f8804586fc0b",
+        "type": "debug",
+        "z": "623f428aba08aeb5",
+        "name": "API Request: Error Message",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 750,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "4854369ab44a17e5",
+        "type": "catch",
+        "z": "623f428aba08aeb5",
+        "name": "",
+        "scope": null,
+        "uncaught": false,
+        "x": 480,
+        "y": 60,
+        "wires": [
+            [
+                "bb62f8804586fc0b"
+            ]
+        ]
+    },
+    {
+        "id": "a50bc710a12c3c9a",
+        "type": "tls-config",
+        "z": "623f428aba08aeb5",
+        "name": "",
+        "cert": "",
+        "key": "",
+        "ca": "",
+        "certname": "",
+        "keyname": "",
+        "caname": "",
+        "servername": "",
+        "verifyservercert": false,
+        "alpnprotocol": ""
+    },
+    {
+        "id": "ac943d170dd3ed88",
+        "type": "subflow",
+        "name": "transform_generate_dataframe",
+        "info": "",
+        "category": "Euphonic AI",
+        "in": [
+            {
+                "x": 80,
+                "y": 160,
+                "wires": [
+                    {
+                        "id": "fd082f53386fbb92"
+                    },
+                    {
+                        "id": "834397d08ad5b7a1"
+                    }
+                ]
+            }
+        ],
+        "out": [
+            {
+                "x": 1160,
+                "y": 500,
+                "wires": [
+                    {
+                        "id": "8f06d4f2bae8d625",
+                        "port": 0
+                    }
+                ]
+            }
+        ],
+        "env": [
+            {
+                "name": "NODE_NAME",
+                "type": "str",
+                "value": ""
+            },
+            {
+                "name": "input_sources",
+                "type": "json",
+                "value": "null"
+            },
+            {
+                "name": "dataframe_data_list",
+                "type": "json",
+                "value": "null",
+                "ui": {
+                    "label": {
+                        "en-US": "dataframe"
+                    },
+                    "type": "input",
+                    "opts": {
+                        "types": [
+                            "str",
+                            "num",
+                            "bool",
+                            "json",
+                            "bin",
+                            "env",
+                            "conf-types"
+                        ]
+                    }
+                }
+            }
+        ],
+        "meta": {},
+        "color": "#E9967A",
+        "icon": "font-awesome/fa-table",
+        "status": {
+            "x": 1160,
+            "y": 200,
+            "wires": [
+                {
+                    "id": "fd082f53386fbb92",
+                    "port": 0
+                },
+                {
+                    "id": "fe65271b1ff2701f",
+                    "port": 0
+                },
+                {
+                    "id": "9b5961732ed139d6",
+                    "port": 0
+                }
+            ]
+        }
+    },
+    {
+        "id": "fd082f53386fbb92",
+        "type": "function",
+        "z": "ac943d170dd3ed88",
+        "name": "Set Wait",
+        "func": "msg.payload = {fill:\"gray\",shape:\"dot\",text:\"waiting...\"};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 160,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9b5961732ed139d6",
+        "type": "function",
+        "z": "ac943d170dd3ed88",
+        "name": "Set Good",
+        "func": "msg.payload = {fill:\"green\",shape:\"dot\",text:\"completed\"};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d74e9e5ea8e54785",
+        "type": "catch",
+        "z": "ac943d170dd3ed88",
+        "name": "",
+        "scope": null,
+        "uncaught": false,
+        "x": 780,
+        "y": 220,
+        "wires": [
+            [
+                "fe65271b1ff2701f"
+            ]
+        ]
+    },
+    {
+        "id": "fe65271b1ff2701f",
+        "type": "function",
+        "z": "ac943d170dd3ed88",
+        "name": "Set Error",
+        "func": "msg.payload = {fill:\"red\",shape:\"dot\",text:\"Error\"};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8f06d4f2bae8d625",
+        "type": "function",
+        "z": "ac943d170dd3ed88",
+        "name": "End",
+        "func": "msg.topic = env.get(\"NODE_NAME\")\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 950,
+        "y": 500,
+        "wires": [
+            [
+                "9b5961732ed139d6"
+            ]
+        ]
+    },
+    {
+        "id": "1d3ba8d1688b74bf",
+        "type": "function",
+        "z": "ac943d170dd3ed88",
+        "name": "Set Node Config",
+        "func": "let config = {\n    \"input_sources\": env.get(\"input_sources\"),\n    \"parameters\": {\n        \"dataframe_data_list\": env.get(\"dataframe_data_list\")\n    }\n}\nlet nodePayload = {\n    \"config\": config,\n    \"message\": msg.payload\n}\n\nmsg.payload = nodePayload;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 320,
+        "wires": [
+            [
+                "e013323782ce4b92"
+            ]
+        ]
+    },
+    {
+        "id": "551790682b4467b3",
+        "type": "switch",
+        "z": "ac943d170dd3ed88",
+        "name": "",
+        "property": "payload.metadata.execution_status",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "success",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "error",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 790,
+        "y": 500,
+        "wires": [
+            [
+                "8f06d4f2bae8d625"
+            ],
+            [
+                "fe65271b1ff2701f"
+            ]
+        ]
+    },
+    {
+        "id": "e013323782ce4b92",
+        "type": "change",
+        "z": "ac943d170dd3ed88",
+        "name": "Set Node Type",
+        "rules": [
+            {
+                "t": "set",
+                "p": "NODE_TYPE",
+                "pt": "msg",
+                "to": "transform_generate_dataframe",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 300,
+        "y": 380,
+        "wires": [
+            [
+                "d5bebed15f8e366f"
+            ]
+        ]
+    },
+    {
+        "id": "d5bebed15f8e366f",
+        "type": "subflow:623f428aba08aeb5",
+        "z": "ac943d170dd3ed88",
+        "name": "",
+        "x": 455,
+        "y": 380,
+        "wires": [
+            [
+                "551790682b4467b3"
+            ]
+        ],
+        "l": false
+    },
+    {
+        "id": "834397d08ad5b7a1",
+        "type": "subflow:8335f2ce960552ef",
+        "z": "ac943d170dd3ed88",
+        "name": "",
+        "x": 215,
+        "y": 220,
+        "wires": [
+            [
+                "1d3ba8d1688b74bf"
+            ]
+        ],
+        "l": false
+    },
+    {
+        "id": "1cfa67ecfca1e3e3",
+        "type": "tab",
+        "label": "Test 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "282a852bb1aa48bf",
+        "type": "inject",
+        "z": "1cfa67ecfca1e3e3",
+        "name": "Start",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"metadata\":{\"global\":{\"event_data\":\"'XXXX-XXXX'\"}}}",
+        "payloadType": "json",
+        "x": 210,
+        "y": 120,
+        "wires": [
+            [
+                "1196b2c8aaf1c224"
+            ]
+        ]
+    },
+    {
+        "id": "1196b2c8aaf1c224",
+        "type": "subflow:ac943d170dd3ed88",
+        "z": "1cfa67ecfca1e3e3",
+        "name": "gen_data",
+        "env": [
+            {
+                "name": "NODE_NAME",
+                "value": "gen_data",
+                "type": "str"
+            },
+            {
+                "name": "dataframe_data_list",
+                "value": "{\"Message\":[\"Hello World\"]}",
+                "type": "json"
+            }
+        ],
+        "x": 360,
+        "y": 120,
+        "wires": [
+            [
+                "bdd6001f1de69213"
+            ]
+        ]
+    },
+    {
+        "id": "bdd6001f1de69213",
+        "type": "subflow:c2e0f0f711669e43",
+        "z": "1cfa67ecfca1e3e3",
+        "name": "apply_calc",
+        "env": [
+            {
+                "name": "NODE_NAME",
+                "value": "apply_calc",
+                "type": "str"
+            },
+            {
+                "name": "dataframe_column_name",
+                "value": "calc",
+                "type": "str"
+            },
+            {
+                "name": "dataframe_formula",
+                "value": "1+1",
+                "type": "str"
+            }
+        ],
+        "x": 610,
+        "y": 120,
+        "wires": [
+            [
+                "75c88ce1803437cb"
+            ]
+        ]
+    },
+    {
+        "id": "75c88ce1803437cb",
+        "type": "subflow:d757de11efa0768a",
+        "z": "1cfa67ecfca1e3e3",
+        "name": "results",
+        "env": [
+            {
+                "name": "NODE_NAME",
+                "value": "results",
+                "type": "str"
+            }
+        ],
+        "x": 790,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    }
+]

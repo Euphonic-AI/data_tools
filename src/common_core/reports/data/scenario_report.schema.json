@@ -1,0 +1,796 @@
+{
+  "type": "object",
+  "properties": {
+    "report": {
+      "type": "object",
+      "properties": {
+        "kpi_1": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            },
+            "tooltip": {
+              "type": "string"
+            },
+            "comments": {
+              "type": "string"
+            },
+            "interactiveResultGridLabels": {
+              "type": "object",
+              "properties": {
+                "field1": {
+                  "type": "string"
+                },
+                "field2": {
+                  "type": "string"
+                },
+                "field3": {
+                  "type": "string"
+                },
+                "field4": {
+                  "type": "string"
+                },
+                "field5": {
+                  "type": "string"
+                },
+                "field6": {
+                  "type": "string"
+                }
+              }
+            },
+            "interactiveResultGrid": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field1": {
+                    "type": "string"
+                  },
+                  "field2": {
+                    "type": "string"
+                  },
+                  "field3": {
+                    "type": "string"
+                  },
+                  "field4": {
+                    "type": "string"
+                  },
+                  "field5": {
+                    "type": "string"
+                  },
+                  "field6": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "freeform_html": {
+              "type": "string"
+            },
+            "chart_data": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "datasets": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string"
+                      },
+                      "data": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "sankey_data": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "string"
+                            },
+                            "to": {
+                              "type": "string"
+                            },
+                            "flow": {
+                              "type": "number"
+                            }
+                          }
+                        }
+                      },
+                      "colorMode": {
+                        "type": "string"
+                      },
+                      "labels": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "data"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "datasets"
+              ]
+            },
+            "recommendations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  },
+                  "priority": {
+                    "type": "string"
+                  },
+                  "estimated_impact": {
+                    "type": "string"
+                  },
+                  "business_goal": {
+                    "type": "string"
+                  },
+                  "affected_records": {
+                    "type": "number"
+                  },
+                  "corrective_scenario": {
+                    "type": "object",
+                    "properties": {
+                      "description": {
+                        "type": "string"
+                      },
+                      "data_requirements": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "success_criteria": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "description",
+                      "data_requirements",
+                      "success_criteria"
+                    ]
+                  }
+                },
+                "required": [
+                  "action",
+                  "priority",
+                  "estimated_impact",
+                  "business_goal"
+                ]
+              }
+            }
+          },
+          "required": [
+            "label",
+            "value",
+            "tooltip",
+            "interactiveResultGridLabels",
+            "interactiveResultGrid",
+            "freeform_html",
+            "chart_data",
+            "recommendations"
+          ]
+        },
+        "kpi_2": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            },
+            "tooltip": {
+              "type": "string"
+            },
+            "comments": {
+              "type": "string"
+            },
+            "interactiveResultGridLabels": {
+              "type": "object",
+              "properties": {
+                "field1": {
+                  "type": "string"
+                },
+                "field2": {
+                  "type": "string"
+                },
+                "field3": {
+                  "type": "string"
+                },
+                "field4": {
+                  "type": "string"
+                },
+                "field5": {
+                  "type": "string"
+                },
+                "field6": {
+                  "type": "string"
+                }
+              }
+            },
+            "interactiveResultGrid": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field1": {
+                    "type": "string"
+                  },
+                  "field2": {
+                    "type": "string"
+                  },
+                  "field3": {
+                    "type": "string"
+                  },
+                  "field4": {
+                    "type": "string"
+                  },
+                  "field5": {
+                    "type": "string"
+                  },
+                  "field6": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "freeform_html": {
+              "type": "string"
+            },
+            "chart_data": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "datasets": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string"
+                      },
+                      "data": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "sankey_data": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "string"
+                            },
+                            "to": {
+                              "type": "string"
+                            },
+                            "flow": {
+                              "type": "number"
+                            }
+                          }
+                        }
+                      },
+                      "colorMode": {
+                        "type": "string"
+                      },
+                      "labels": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "data"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "datasets"
+              ]
+            },
+            "recommendations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  },
+                  "priority": {
+                    "type": "string"
+                  },
+                  "estimated_impact": {
+                    "type": "string"
+                  },
+                  "business_goal": {
+                    "type": "string"
+                  },
+                  "affected_records": {
+                    "type": "number"
+                  },
+                  "corrective_scenario": {
+                    "type": "object",
+                    "properties": {
+                      "description": {
+                        "type": "string"
+                      },
+                      "data_requirements": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "success_criteria": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "description",
+                      "data_requirements",
+                      "success_criteria"
+                    ]
+                  }
+                },
+                "required": [
+                  "action",
+                  "priority",
+                  "estimated_impact",
+                  "business_goal"
+                ]
+              }
+            }
+          },
+          "required": [
+            "label",
+            "value",
+            "tooltip",
+            "interactiveResultGridLabels",
+            "interactiveResultGrid",
+            "freeform_html",
+            "chart_data",
+            "recommendations"
+          ]
+        },
+        "kpi_3": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            },
+            "tooltip": {
+              "type": "string"
+            },
+            "comments": {
+              "type": "string"
+            },
+            "interactiveResultGridLabels": {
+              "type": "object",
+              "properties": {
+                "field1": {
+                  "type": "string"
+                },
+                "field2": {
+                  "type": "string"
+                },
+                "field3": {
+                  "type": "string"
+                },
+                "field4": {
+                  "type": "string"
+                },
+                "field5": {
+                  "type": "string"
+                },
+                "field6": {
+                  "type": "string"
+                }
+              }
+            },
+            "interactiveResultGrid": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field1": {
+                    "type": "string"
+                  },
+                  "field2": {
+                    "type": "string"
+                  },
+                  "field3": {
+                    "type": "string"
+                  },
+                  "field4": {
+                    "type": "string"
+                  },
+                  "field5": {
+                    "type": "string"
+                  },
+                  "field6": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "freeform_html": {
+              "type": "string"
+            },
+            "chart_data": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "datasets": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string"
+                      },
+                      "data": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "sankey_data": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "string"
+                            },
+                            "to": {
+                              "type": "string"
+                            },
+                            "flow": {
+                              "type": "number"
+                            }
+                          }
+                        }
+                      },
+                      "colorMode": {
+                        "type": "string"
+                      },
+                      "labels": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "data"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "datasets"
+              ]
+            },
+            "recommendations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  },
+                  "priority": {
+                    "type": "string"
+                  },
+                  "estimated_impact": {
+                    "type": "string"
+                  },
+                  "business_goal": {
+                    "type": "string"
+                  },
+                  "affected_records": {
+                    "type": "number"
+                  },
+                  "corrective_scenario": {
+                    "type": "object",
+                    "properties": {
+                      "description": {
+                        "type": "string"
+                      },
+                      "data_requirements": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "success_criteria": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "description",
+                      "data_requirements",
+                      "success_criteria"
+                    ]
+                  }
+                },
+                "required": [
+                  "action",
+                  "priority",
+                  "estimated_impact",
+                  "business_goal"
+                ]
+              }
+            }
+          },
+          "required": [
+            "label",
+            "value",
+            "tooltip",
+            "interactiveResultGridLabels",
+            "interactiveResultGrid",
+            "freeform_html",
+            "chart_data",
+            "recommendations"
+          ]
+        },
+        "kpi_4": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            },
+            "tooltip": {
+              "type": "string"
+            },
+            "comments": {
+              "type": "string"
+            },
+            "interactiveResultGridLabels": {
+              "type": "object",
+              "properties": {
+                "field1": {
+                  "type": "string"
+                },
+                "field2": {
+                  "type": "string"
+                },
+                "field3": {
+                  "type": "string"
+                },
+                "field4": {
+                  "type": "string"
+                },
+                "field5": {
+                  "type": "string"
+                },
+                "field6": {
+                  "type": "string"
+                }
+              }
+            },
+            "interactiveResultGrid": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field1": {
+                    "type": "string"
+                  },
+                  "field2": {
+                    "type": "string"
+                  },
+                  "field3": {
+                    "type": "string"
+                  },
+                  "field4": {
+                    "type": "string"
+                  },
+                  "field5": {
+                    "type": "string"
+                  },
+                  "field6": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "freeform_html": {
+              "type": "string"
+            },
+            "chart_data": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "labels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "datasets": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string"
+                      },
+                      "data": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "sankey_data": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "from": {
+                              "type": "string"
+                            },
+                            "to": {
+                              "type": "string"
+                            },
+                            "flow": {
+                              "type": "number"
+                            }
+                          }
+                        }
+                      },
+                      "colorMode": {
+                        "type": "string"
+                      },
+                      "labels": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "data"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "datasets"
+              ]
+            },
+            "recommendations": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  },
+                  "priority": {
+                    "type": "string"
+                  },
+                  "estimated_impact": {
+                    "type": "string"
+                  },
+                  "business_goal": {
+                    "type": "string"
+                  },
+                  "affected_records": {
+                    "type": "number"
+                  },
+                  "corrective_scenario": {
+                    "type": "object",
+                    "properties": {
+                      "description": {
+                        "type": "string"
+                      },
+                      "data_requirements": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "success_criteria": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "description",
+                      "data_requirements",
+                      "success_criteria"
+                    ]
+                  }
+                },
+                "required": [
+                  "action",
+                  "priority",
+                  "estimated_impact",
+                  "business_goal"
+                ]
+              }
+            }
+          },
+          "required": [
+            "label",
+            "value",
+            "tooltip",
+            "interactiveResultGridLabels",
+            "interactiveResultGrid",
+            "freeform_html",
+            "chart_data",
+            "recommendations"
+          ]
+        }
+      },
+      "required": [
+        "kpi_1"
+      ]
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "report_layout": {
+          "type": "string"
+        },
+        "report_description": {
+          "type": "string"
+        },
+        "report_plan": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "report_layout",
+        "report_description",
+        "report_plan"
+      ]
+    }
+  },
+  "required": [
+    "report",
+    "metadata"
+  ]
+}

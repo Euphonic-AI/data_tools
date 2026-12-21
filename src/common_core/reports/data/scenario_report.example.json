@@ -1,0 +1,61 @@
+{
+  "report": {
+    "kpi_1": {
+      "label": "Inconsistent Account Naming",
+      "value": "128",
+      "tooltip": "Accounts whose name differs across Salesforce and the data warehouse.",
+      "comments": "Concentrated in accounts created before the 2025 migration.",
+      "interactiveResultGridLabels": {
+        "field1": "Account ID",
+        "field2": "Salesforce Name",
+        "field3": "Warehouse Name",
+        "field4": "Owner",
+        "field5": "Created",
+        "field6": "Region"
+      },
+      "interactiveResultGrid": [
+        {
+          "field1": "001A000001",
+          "field2": "Acme Corp",
+          "field3": "ACME CORPORATION",
+          "field4": "J. Rivera",
+          "field5": "2024-03-11",
+          "field6": "NA"
+        },
+        {
+          "field1": "001A000002",
+          "field2": "Globex",
+          "field3": "Globex Inc.",
+          "field4": "P. Shah",
+          "field5": "2024-05-02",
+          "field6": "EMEA"
+        }
+      ],
+      "freeform_html": "",
+      "chart_data": {
+        "type": "bar",
+        "labels": ["NA", "EMEA", "APAC"],
+        "datasets": [
+          {
+            "label": "Mismatched accounts",
+            "data": [74, 39, 15]
+          }
+        ]
+      },
+      "recommendations": [
+        {
+          "action": "Standardize account names against the warehouse system of record.",
+          "priority": "High",
+          "estimated_impact": "Resolves 128 mismatches and prevents duplicate pipeline reporting.",
+          "business_goal": "Trustworthy revenue reporting",
+          "affected_records": 128
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "report_layout": "scenario_report",
+    "report_description": "Account naming consistency between Salesforce and the data warehouse.",
+    "report_plan": "Compare account names across the two systems and quantify mismatches by region."
+  }
+}

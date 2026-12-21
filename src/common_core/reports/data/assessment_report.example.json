@@ -1,0 +1,23 @@
+{
+  "report_layout": "assessment_report",
+  "report_name": "Lead Volume Decline — Paid Search",
+  "report_sections": {
+    "executive_summary": "Lead volume fell 18% month-over-month, concentrated in paid search.",
+    "data_insights": [
+      "Paid-search leads down 31% vs prior month.",
+      "Organic leads flat; conversion rate steady at 2.4%."
+    ],
+    "deep_dive_insights": [
+      {
+        "title": "Paid-search collapse",
+        "observation": "MQLs from paid search dropped from 1,240 to 856.",
+        "business_impact": "~$120k pipeline at risk this quarter.",
+        "suggested_segmentation": "By campaign + device.",
+        "scenario_hypothesis": "Budget cap hit mid-month.",
+        "hypothesis_id": "paid_search_budget_cap"
+      }
+    ],
+    "data_quality_risks_details": [],
+    "reviewed_target_variables": ["mql_count", "cvr"]
+  }
+}

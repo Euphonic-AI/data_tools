@@ -1,0 +1,1476 @@
+{
+    "apiVersion": "argoproj.io/v1alpha1",
+    "kind": "Workflow",
+    "metadata": {
+        "generateName": "hubspot-setup-"
+    },
+    "spec": {
+        "arguments": {
+            "parameters": [
+                {
+                    "name": "base-image",
+                    "value": "example.com/common_core:${COMMON_CORE_VERSION}"
+                },
+                {
+                    "name": "base-url",
+                    "value": "https://example.com/sample-data/"
+                },
+                {
+                    "name": "url-event-types",
+                    "value": "https://example.com/sample-data/event_types.json"
+                },
+                {
+                    "name": "config",
+                    "value": {}
+                },
+                {
+                    "name": "metadata",
+                    "value": "{\n  \"name\": \"{{workflow.name}}\",\n  \"uuid\": \"{{workflow.uid}}\"\n}\n"
+                },
+                {
+                    "name": "gemini_key",
+                    "value": "YOUR_GEMINI_API_KEY"
+                },
+                {
+                    "name": "hubspot_key",
+                    "value": "YOUR_HUBSPOT_PAT"
+                }
+            ]
+        },
+        "onExit": "eai-debug",
+        "imagePullSecrets": [
+            {
+                "name": "github-argo"
+            }
+        ],
+        "volumeClaimTemplates": [
+            {
+                "metadata": {
+                    "name": "workdir"
+                },
+                "spec": {
+                    "accessModes": [
+                        "ReadWriteMany"
+                    ],
+                    "resources": {
+                        "requests": {
+                            "storage": "1Gi"
+                        }
+                    }
+                }
+            }
+        ],
+        "entrypoint": "main",
+        "templates": [
+            {
+                "name": "eai-debug",
+                "steps": [
+                    [
+                        {
+                            "name": "debug",
+                            "templateRef": {
+                                "name": "eai-views",
+                                "template": "eai-debug"
+                            }
+                        }
+                    ]
+                ]
+            },
+            {
+                "name": "main",
+                "dag": {
+                    "tasks": [
+                        {
+                            "name": "Load-chart-data",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\"parameters\":{\"uri\": \"{{workflow.parameters.base-url}}/chart_data.csv\"}}"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "retrieve_uris"
+                                    },
+                                    {
+                                        "name": "export_format",
+                                        "value": "html"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Load-firstname",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\"parameters\":{\"uri\": \"{{workflow.parameters.base-url}}/firstname.csv\"}}"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "retrieve_uris"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Load-lastname",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\"parameters\":{\"uri\": \"{{workflow.parameters.base-url}}/lastname.csv\"}}"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "retrieve_uris"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Load-jobtitle",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\"parameters\":{\"uri\": \"{{workflow.parameters.base-url}}/jobtitle.csv\"}}"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "retrieve_uris"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Load-phone",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\"parameters\":{\"uri\": \"{{workflow.parameters.base-url}}/phone.csv\"}}"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "retrieve_uris"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Load-domain",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\"parameters\":{\"uri\": \"{{workflow.parameters.base-url}}/domain.csv\"}}"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "retrieve_uris"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Load-company-name",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\"parameters\":{\"uri\": \"{{workflow.parameters.base-url}}/company_names.csv\"}}"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "retrieve_uris"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Load-company-size",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\"parameters\":{\"uri\": \"{{workflow.parameters.base-url}}/company_size.csv\"}}"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "retrieve_uris"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Load-company-industry",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\"parameters\":{\"uri\": \"{{workflow.parameters.base-url}}/company_industry.csv\"}}"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "retrieve_uris"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Load-company-address",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\"parameters\":{\"uri\": \"{{workflow.parameters.base-url}}/company_addresses.csv\"}}"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "retrieve_uris"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Load-company-website",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\"parameters\":{\"uri\": \"{{workflow.parameters.base-url}}/company_websites.csv\"}}"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "retrieve_uris"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "zip-contacts",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"Load-firstname\", \"Load-lastname\", \"Load-jobtitle\", \"Load-phone\", \"Load-domain\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\"input_sources\": {\"firstname\": \"Load-firstname.output.csv\", \"lastname\": \"Load-lastname.output.csv\", \"jobtitle\": \"Load-jobtitle.output.csv\", \"phone\": \"Load-phone.output.csv\", \"domain\": \"Load-domain.output.csv\"}}"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "join_zip_dataframes"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "Load-firstname",
+                                "Load-lastname",
+                                "Load-jobtitle",
+                                "Load-phone",
+                                "Load-domain"
+                            ]
+                        },
+                        {
+                            "name": "rename-contact-columns",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"zip-contacts\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\"input_sources\": {\"input\": \"zip-contacts.output.csv\"}, \"parameters\": {\"dataframe_column_names_list\": [\"firstname\", \"lastname\", \"jobtitle\", \"phone\", \"domain\"]}}"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_rename_columns"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "zip-contacts"
+                            ]
+                        },
+                        {
+                            "name": "zip-company",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"Load-company-name\", \"Load-company-size\", \"Load-company-industry\", \"Load-company-address\", \"Load-company-website\", \"Load-domain\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\"input_sources\": {\"company_name\": \"Load-company-name.output.csv\", \"company_size\": \"Load-company-size.output.csv\", \"company_industry\": \"Load-company-industry.output.csv\", \"company_address\": \"Load-company-address.output.csv\", \"company_website\": \"Load-company-website.output.csv\", \"domain\": \"Load-domain.output.csv\"}}"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "join_zip_dataframes"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "Load-company-name",
+                                "Load-company-size",
+                                "Load-company-industry",
+                                "Load-company-address",
+                                "Load-company-website",
+                                "Load-domain"
+                            ]
+                        },
+                        {
+                            "name": "rename-company-columns",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"zip-company\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\"input_sources\": {\"input\": \"zip-company.output.csv\"}, \"parameters\": {\"dataframe_column_names_list\": [\"company_name\", \"company_size\", \"company_industry\", \"company_street_address\", \"company_city\", \"company_state\", \"company_country\", \"company_website\", \"company_domain\"]}}"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_rename_columns"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "zip-company"
+                            ]
+                        },
+                        {
+                            "name": "calculate-email",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"rename-contact-columns\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\"input_sources\":{\"input\": \"rename-contact-columns.output.csv\"},\"parameters\": {\"dataframe_column_name\": \"email\", \"dataframe_formula\": \"firstname + \\\".\\\" + lastname + domain\"}}"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_apply_formula"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "rename-contact-columns"
+                            ]
+                        },
+                        {
+                            "name": "select-columns-for-hubspot-contacts",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"calculate-email\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\"input_sources\":{\"input\": \"calculate-email.output.csv\"},\"parameters\": {\"dataframe_column_names_list\": [\"email\", \"jobtitle\", \"phone\", \"firstname\", \"lastname\"]}}"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_select_columns"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "calculate-email"
+                            ]
+                        },
+                        {
+                            "name": "select-columns-for-hubspot-companies",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"rename-company-columns\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\"input_sources\":{\"input\": \"rename-company-columns.output.csv\"},\"parameters\": {\"dataframe_column_names_list\": [\"company_name\", \"company_size\", \"company_city\", \"company_state\", \"company_website\"]}}"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_select_columns"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "rename-company-columns"
+                            ]
+                        },
+                        {
+                            "name": "rename-columns-for-hubspot-companies",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"select-columns-for-hubspot-companies\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\"input_sources\":{\"input\": \"select-columns-for-hubspot-companies.output.csv\"},\"parameters\": {\"dataframe_column_names_list\": [\"name\", \"numberofemployees\", \"city\", \"state\", \"website\"]}}"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_rename_columns"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "select-columns-for-hubspot-companies"
+                            ]
+                        },
+                        {
+                            "name": "fix-hubspot-company-employee-nan",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"rename-columns-for-hubspot-companies\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\"input_sources\":{\"input\": \"rename-columns-for-hubspot-companies.output.csv\"},\"parameters\": {\"dataframe_column_name\": \"numberofemployees\", \"dataframe_formula\": \"float(str(numberofemployees).replace(\\\"nan\\\", \\\"0\\\"))\"}}"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_apply_formula"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "rename-columns-for-hubspot-companies"
+                            ]
+                        },
+                        {
+                            "name": "get-hubspot-all-companies",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {},\n    \"parameters\": {\n        \"hubspot_object_name\": \"companies\"\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "retrieve_hubspot_data"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "delete-hubspot-all-companies",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"get-hubspot-all-companies\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\"input\": \"get-hubspot-all-companies.output.csv\"},\n    \"parameters\": {\n        \"hubspot_object_name\": \"companies\",\n        \"hubspot_key_column_name\": \"hs_object_id\"\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "archive_hubspot_data"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "get-hubspot-all-companies"
+                            ]
+                        },
+                        {
+                            "name": "get-hubspot-all-contacts",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {},\n    \"parameters\": {\n        \"hubspot_object_name\": \"contacts\"\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "retrieve_hubspot_data"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "delete-hubspot-all-contacts",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"get-hubspot-all-contacts\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\"input\": \"get-hubspot-all-contacts.output.csv\"},\n    \"parameters\": {\n        \"hubspot_object_name\": \"contacts\",\n        \"hubspot_key_column_name\": \"hs_object_id\"\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "archive_hubspot_data"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "get-hubspot-all-contacts"
+                            ]
+                        },
+                        {
+                            "name": "create-hubspot-contacts",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"select-columns-for-hubspot-contacts\", \"delete-hubspot-all-contacts\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\"input\": \"select-columns-for-hubspot-contacts.output.csv\"},\n    \"parameters\": {\n        \"hubspot_object_name\": \"contacts\",\n        \"hubspot_key_column_name\": \"email\",\n        \"hubspot_update_existing_bool\": true\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "store_hubspot_data"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "select-columns-for-hubspot-contacts",
+                                "delete-hubspot-all-contacts"
+                            ]
+                        },
+                        {
+                            "name": "create-hubspot-companies",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"fix-hubspot-company-employee-nan\", \"delete-hubspot-all-companies\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\"input\": \"fix-hubspot-company-employee-nan.output.csv\"},\n    \"parameters\": {\n        \"hubspot_object_name\": \"companies\",\n        \"hubspot_key_column_name\": \"name\",\n        \"hubspot_update_existing_bool\": true\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "store_hubspot_data"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "fix-hubspot-company-employee-nan",
+                                "delete-hubspot-all-companies",
+                                "create-hubspot-contacts"
+                            ]
+                        },
+                        {
+                            "name": "get-hubspot-company-properties",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {},\n    \"parameters\": {\n        \"hubspot_object_name\": \"properties.companies\"\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "retrieve_hubspot_data"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "select-columns-hubspot-company-properties",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"get-hubspot-company-properties\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\"input\": \"get-hubspot-company-properties.output.csv\"},\n    \"parameters\": {\n        \"dataframe_column_names_list\": [\"name\", \"label\", \"type\", \"field_type\"]\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_select_columns"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "get-hubspot-company-properties"
+                            ]
+                        },
+                        {
+                            "name": "load-marketing-events",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\"parameters\":{\"uri\": \"{{workflow.parameters.url-event-types}}\"}}"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "retrieve_uris"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "rename-marketing-events",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\n  \"input_sources\": {\"input\": \"load-marketing-events.output.csv\"},\n  \"parameters\": {\"dataframe_column_names_list\": [\"event_name\",\"event_organizer\", \"event_type\",\"event_description\",\"external_account_id\",\"external_event_id\"]}\n}\n"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_rename_columns"
+                                    },
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"load-marketing-events\"]"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "load-marketing-events"
+                            ]
+                        },
+                        {
+                            "name": "create-marketing-events",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\"input\": \"rename-marketing-events.output.csv\"},\n    \"parameters\": {\n        \"hubspot_object_name\": \"events\",\n        \"hubspot_key_column_name\": \"external_event_id\"\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "store_hubspot_data"
+                                    },
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"rename-marketing-events\"]"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "rename-marketing-events",
+                                "delete-hubspot-events"
+                            ]
+                        },
+                        {
+                            "name": "get-hubspot-all-events",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {},\n    \"parameters\": {\n        \"hubspot_object_name\": \"events\"\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "retrieve_hubspot_data"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "name": "filter-hubspot-events",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\"input\": \"get-hubspot-all-events.output.csv\"},\n    \"parameters\": {\n        \"dataframe_formula\": \"1 == 1\"\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_filter_dataframe"
+                                    },
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"get-hubspot-all-events\"]"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "get-hubspot-all-events"
+                            ]
+                        },
+                        {
+                            "name": "select-event-columns",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\"input\": \"filter-hubspot-events.output.csv\"},\n    \"parameters\": {\n        \"dataframe_column_names_list\": [\"occurred_at\",\"event_type\",\"id\",\"object_id\",\"properties\",\"object_type\"]\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_select_columns"
+                                    },
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"filter-hubspot-events\"]"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "filter-hubspot-events"
+                            ]
+                        },
+                        {
+                            "name": "delete-hubspot-events",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\"input\": \"select-event-columns.output.csv\"},\n    \"parameters\": {\n        \"hubspot_object_name\": \"events\",\n        \"hubspot_key_column_name\": \"None\"\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "archive_hubspot_data"
+                                    },
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"select-event-columns\"]"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "select-event-columns"
+                            ]
+                        },
+                        {
+                            "name": "select-email-addresses",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"select-columns-for-hubspot-contacts\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\"input\": \"select-columns-for-hubspot-contacts.output.csv\"},\n    \"parameters\": {\n        \"dataframe_column_names_list\": [\"email\"]\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_select_columns"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "select-columns-for-hubspot-contacts"
+                            ]
+                        },
+                        {
+                            "name": "add-subscriber-state",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"select-email-addresses\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\"input\": \"select-email-addresses.output.csv\"},\n    \"parameters\": {\n        \"dataframe_column_name\": \"subscriber_state\",\n        \"dataframe_formula\": \"random.choice([\\\"register\\\",\\\"attend\\\",\\\"cancel\\\"])\"\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_apply_formula"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "select-email-addresses"
+                            ]
+                        },
+                        {
+                            "name": "add-sequence-number-1",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"add-subscriber-state\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\"input\": \"add-subscriber-state.output.csv\"},\n    \"parameters\": {\n        \"dataframe_column_name\": \"sequence_number\",\n        \"dataframe_formula\": \"1\"\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_apply_formula"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "add-subscriber-state"
+                            ]
+                        },
+                        {
+                            "name": "add-sequence-number-2",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"add-subscriber-state\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\"input\": \"add-subscriber-state.output.csv\"},\n    \"parameters\": {\n        \"dataframe_column_name\": \"sequence_number\",\n        \"dataframe_formula\": \"2\"\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_apply_formula"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "add-subscriber-state"
+                            ]
+                        },
+                        {
+                            "name": "add-sequence-number-3",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"add-subscriber-state\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\"input\": \"add-subscriber-state.output.csv\"},\n    \"parameters\": {\n        \"dataframe_column_name\": \"sequence_number\",\n        \"dataframe_formula\": \"3\"\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_apply_formula"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "add-subscriber-state"
+                            ]
+                        },
+                        {
+                            "name": "union-contact-sequences",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"add-sequence-number-1\", \"add-sequence-number-2\", \"add-sequence-number-3\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\"input1\": \"add-sequence-number-1.output.csv\", \"input2\": \"add-sequence-number-2.output.csv\", \"input3\": \"add-sequence-number-3.output.csv\"},\n    \"parameters\": {}\n}\n"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "join_union_dataframes"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "add-sequence-number-1",
+                                "add-sequence-number-2",
+                                "add-sequence-number-3"
+                            ]
+                        },
+                        {
+                            "name": "filter-some-contacts-out-randomly",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"union-contact-sequences\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\"input\": \"union-contact-sequences.output.csv\"},\n    \"parameters\": {\n        \"dataframe_formula\": \"random.choice([True, False])\"\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_filter_dataframe"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "union-contact-sequences"
+                            ]
+                        },
+                        {
+                            "name": "multiply-marketing-events",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"rename-marketing-events\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\n      \"input1\": \"rename-marketing-events.output.csv\", \n      \"input2\": \"rename-marketing-events.output.csv\",\n      \"input3\": \"rename-marketing-events.output.csv\",\n      \"input4\": \"rename-marketing-events.output.csv\",\n      \"input5\": \"rename-marketing-events.output.csv\",\n      \"input6\": \"rename-marketing-events.output.csv\",\n      \"input7\": \"rename-marketing-events.output.csv\",\n      \"input8\": \"rename-marketing-events.output.csv\",\n      \"input9\": \"rename-marketing-events.output.csv\",\n      \"input10\": \"rename-marketing-events.output.csv\"\n      },\n    \"parameters\": {}\n}\n"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "join_union_dataframes"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "rename-marketing-events"
+                            ]
+                        },
+                        {
+                            "name": "zip-contacts-marketing-events",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"filter-some-contacts-out-randomly\", \"multiply-marketing-events\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\n      \"contacts\": \"filter-some-contacts-out-randomly.output.csv\",\n      \"events\": \"multiply-marketing-events.output.csv\"\n    },\n    \"parameters\": {}\n}\n"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "join_zip_dataframes"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "filter-some-contacts-out-randomly",
+                                "multiply-marketing-events"
+                            ]
+                        },
+                        {
+                            "name": "rename-zipped-fields",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"zip-contacts-marketing-events\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\"input\": \"zip-contacts-marketing-events.output.csv\"},\n    \"parameters\": {\n        \"dataframe_column_names_list\": [\"email\",\"subscriber_state\",\"sequence_number\",\"event_name\",\"event_organizer\",\"event_type\",\"event_description\",\"external_account_id\",\"external_event_id\"]\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_rename_columns"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "zip-contacts-marketing-events"
+                            ]
+                        },
+                        {
+                            "name": "filter-to-valid-records",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"rename-zipped-fields\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\"input\": \"rename-zipped-fields.output.csv\"},\n    \"parameters\": {\n        \"dataframe_formula\": \"email != \\\"\\\" and event_name != \\\"\\\" and pd.isna(event_name) == False and pd.isna(email) == False\"\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_filter_dataframe"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "rename-zipped-fields"
+                            ]
+                        },
+                        {
+                            "name": "add-interactionDateTime",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"filter-to-valid-records\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\"input\": \"filter-to-valid-records.output.csv\"},\n    \"parameters\": {\n        \"dataframe_column_name\": \"interactionDateTime\",\n        \"dataframe_formula\": \"\\\"2022-01-01T00:00:00Z\\\"\"\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_apply_formula"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "filter-to-valid-records"
+                            ]
+                        },
+                        {
+                            "name": "select-columns-for-event-associations",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"add-interactionDateTime\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\"input\": \"add-interactionDateTime.output.csv\"},\n    \"parameters\": {\n        \"dataframe_column_names_list\": [\"email\",\"subscriber_state\",\"external_account_id\",\"external_event_id\",\"interactionDateTime\"]\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_select_columns"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "add-interactionDateTime"
+                            ]
+                        },
+                        {
+                            "name": "create-event-associations",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"select-columns-for-event-associations\"]"
+                                    },
+                                    {
+                                        "name": "config",
+                                        "value": "{\n    \"input_sources\": {\"input\": \"select-columns-for-event-associations.output.csv\"},\n    \"parameters\": {\n        \"hubspot_object_name\": \"associations\",\n        \"hubspot_association_type\": \"contact_to_event\"\n    }\n}\n"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "store_hubspot_associations"
+                                    },
+                                    {
+                                        "name": "metadata",
+                                        "value": "{{workflow.parameters.metadata}}"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "select-columns-for-event-associations"
+                            ]
+                        },
+                        {
+                            "name": "display-debug",
+                            "templateRef": {
+                                "name": "eai-views",
+                                "template": "eai-debug"
+                            },
+                            "dependencies": [
+                                "create-event-associations"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

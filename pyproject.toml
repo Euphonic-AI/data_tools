@@ -1,0 +1,113 @@
+[project]
+name = "common_core"
+version = "1.0.0"
+description = "Data tools: dataframe transforms, workflow execution, database/CRM connectors and LLM helpers."
+readme = "README.md"
+
+dependencies = [
+    # === MAJOR VERSION LOCK (>=X.Y.Z,<next_major) - Allow minor + patch updates ===
+    "aiolimiter>=1.1.0,<2.0",
+    "beautifulsoup4>=4.13.5,<5.0",
+    "diskcache>=5.6.0,<6.0",
+    "fastparquet>=2024.5.0,<2025.0",
+    "google-api-core>=2.29.0,<3.0",
+    "google-genai>=2.8.0,<3.0",
+    "google-cloud-secret-manager>=2.23.1,<3.0",
+    "google-cloud-discoveryengine>=0.13.0,<1.0",
+    "google-cloud-resource-manager>=1.14.2,<2.0",
+    "html5lib>=1.1,<2.0",
+    "markdown2>=2.5.1,<3.0",
+    "matplotlib>=3.9.2,<4.0",
+    "networkx>=3.4.2,<4.0",
+    "openpyxl>=3.1.5,<4.0",
+    "pandas>=2.2.3,<3.0",
+    "plotly>=5.24.1,<6.0",
+    "polars>=1.34.0,<2.0",
+    "psutil>=7.1.0,<8.0",
+    "pyarrow>=21.0.0,<22.0",
+    "pydantic>=2.9.1,<3.0",
+    "pydantic-settings>=2.12.0,<3.0",
+    "pystache>=0.6.5,<1.0",
+    "python-dotenv>=1.0.1,<2.0",
+    "pyyaml>=6.0.3,<7.0",
+    "scikit-learn>=1.7.1,<2.0",
+    "setuptools>=75.1.0,<83.0",
+    "shap>=0.48.0,<1.0",
+    "simple-salesforce<2.0,>=1.12.6",
+    "sqlalchemy>=2.0.36,<3.0",
+    "tabulate>=0.9.0,<1.0",
+    "tenacity>=9.1.2,<10.0",
+    "xmltodict>=1.0.2,<2.0",
+
+    # === TILDE ~= - Lock to patch updates only ===
+    "psycopg2-binary~=2.9.10",
+    "pyodbc~=5.2.0",
+    "requests~=2.32.3",
+    "types-python-dateutil~=2.9.0.20250516",
+    "types-requests~=2.32.0.20240914",
+    "xgboost~=3.0.4",
+]
+
+requires-python = ">=3.12,<3.13"
+authors = [
+    {name = "Euphonic AI Inc."},
+]
+
+license = {text = "MIT"}
+
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
+
+[tool.flake8]
+max-line-length = 120
+ignore = "F401,W503"
+
+[tool.mypy]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::urllib3.exceptions.InsecureRequestWarning"
+]
+markers = [
+    "integration: marks tests as integration tests requiring external services",
+    "llm: marks tests as requiring real LLM API calls (deselect with '-m \"not llm\"')",
+]
+
+
+[tool.pdm]
+distribution = true
+packages = [{from = "src", include = "common_core"}]
+
+[tool.pdm.dev-dependencies]
+lint = [
+    # === EXACT == - Consistent linting behavior everywhere ===
+    "flake8==7.3.0",
+    "mypy==1.19.1",
+    "flake8-pyproject==1.2.4",
+    "pyYaml==6.0.3",
+    "pydocstyle==6.3.0",
+    "yamllint==1.38.0",
+    "black==24.10.0",
+
+    # === TILDE ~= ===
+    "types-PyYAML~=6.0.12.20250915",
+]
+dev = [
+    # === MAJOR VERSION LOCK ===
+    "ipython>=8.30.0,<9.0",
+]
+
+[dependency-groups]
+test = [
+    # === MAJOR VERSION LOCK ===
+    "deepdiff>=8.1.1,<9.0",
+    "pytest>=8.3.2,<9.0",
+    "pytest-asyncio>=0.25.2,<1.0",
+    "pytest-cov>=6.2.1,<7.0",
+    "responses>=0.25.8,<1.0",
+    "urllib3>=2.0.0,<3.0",
+]
+

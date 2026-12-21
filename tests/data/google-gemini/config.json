@@ -1,0 +1,7 @@
+{
+    "input_sources": {"input": "prior-task.simple"},
+    "parameters": {
+        "llm_model_name": "gemini-2.5-flash",
+        "prompt_column": "col2"
+    }
+}

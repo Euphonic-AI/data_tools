@@ -1,0 +1,141 @@
+{
+    "config": {
+        "input_sources": {
+            "input1": "load-chart-data.output",
+            "input2": "load-domain.output"
+        },
+        "parameters": {}
+    },
+    "message": {
+        "metadata": {},
+        "data": {
+            "load-chart-data.output": {
+                "uri": "https://example.com/sample-data/chart_data.csv",
+                "dataframe": {
+                    "x": {
+                        "0": 1.5,
+                        "1": 3,
+                        "2": 10
+                    },
+                    "y": {
+                        "0": 10,
+                        "1": 20,
+                        "2": 15
+                    },
+                    "category": {
+                        "0": "Red",
+                        "1": "Green",
+                        "2": "Blue"
+                    }
+                }
+            },
+            "load-domain.output": {
+                "uri": "https://example.com/sample-data/domain.csv",
+                "dataframe": {
+                    "domain": {
+                        "0": "@org047.example.com",
+                        "1": "@org064.example.com",
+                        "2": "@org072.example.com",
+                        "3": "@org073.example.com",
+                        "4": "@org021.example.com",
+                        "5": "@org059.example.com",
+                        "6": "@org002.example.com",
+                        "7": "@org029.example.com",
+                        "8": "@org054.example.com",
+                        "9": "@org068.example.com",
+                        "10": "@org035.example.com",
+                        "11": "@org038.example.com",
+                        "12": "@org044.example.com",
+                        "13": "@org053.example.com",
+                        "14": "@org078.example.com",
+                        "15": "@org001.example.com",
+                        "16": "@org018.example.com",
+                        "17": "@org016.example.com",
+                        "18": "@org091.example.com",
+                        "19": "@org055.example.com",
+                        "20": "@org028.example.com",
+                        "21": "@org045.example.com",
+                        "22": "@org003.example.com",
+                        "23": "@org094.example.com",
+                        "24": "@org007.example.com",
+                        "25": "@org041.example.com",
+                        "26": "@org049.example.com",
+                        "27": "@org069.example.com",
+                        "28": "@org097.example.com",
+                        "29": "@org013.example.com",
+                        "30": "@org092.example.com",
+                        "31": "@org010.example.com",
+                        "32": "@org095.example.com",
+                        "33": "@org075.example.com",
+                        "34": "@org100.example.com",
+                        "35": "@org081.example.com",
+                        "36": "@org089.example.com",
+                        "37": "@org079.example.com",
+                        "38": "@org063.example.com",
+                        "39": "@org027.example.com",
+                        "40": "@org082.example.com",
+                        "41": "@org065.example.com",
+                        "42": "@org017.example.com",
+                        "43": "@org032.example.com",
+                        "44": "@org031.example.com",
+                        "45": "@org061.example.com",
+                        "46": "@org077.example.com",
+                        "47": "@org084.example.com",
+                        "48": "@org083.example.com",
+                        "49": "@org066.example.com",
+                        "50": "@org058.example.com",
+                        "51": "@org093.example.com",
+                        "52": "@org037.example.com",
+                        "53": "@org004.example.com",
+                        "54": "@org051.example.com",
+                        "55": "@org051.example.com",
+                        "56": "@org046.example.com",
+                        "57": "@org057.example.com",
+                        "58": "@org056.example.com",
+                        "59": "@org098.example.com",
+                        "60": "@org036.example.com",
+                        "61": "@org050.example.com",
+                        "62": "@org012.example.com",
+                        "63": "@org011.example.com",
+                        "64": "@org015.example.com",
+                        "65": "@org060.example.com",
+                        "66": "@org080.example.com",
+                        "67": "@org052.example.com",
+                        "68": "@org087.example.com",
+                        "69": "@org085.example.com",
+                        "70": "@org074.example.com",
+                        "71": "@org006.example.com",
+                        "72": "@org022.example.com",
+                        "73": "@org048.example.com",
+                        "74": "@org033.example.com",
+                        "75": "@org039.example.com",
+                        "76": "@org040.example.com",
+                        "77": "@org030.example.com",
+                        "78": "@org070.example.com",
+                        "79": "@org023.example.com",
+                        "80": "@org005.example.com",
+                        "81": "@org071.example.com",
+                        "82": "@org067.example.com",
+                        "83": "@org020.example.com",
+                        "84": "@org043.example.com",
+                        "85": "@org008.example.com",
+                        "86": "@org026.example.com",
+                        "87": "@org024.example.com",
+                        "88": "@org034.example.com",
+                        "89": "@org062.example.com",
+                        "90": "@org076.example.com",
+                        "91": "@org086.example.com",
+                        "92": "@org042.example.com",
+                        "93": "@org014.example.com",
+                        "94": "@org099.example.com",
+                        "95": "@org088.example.com",
+                        "96": "@org019.example.com",
+                        "97": "@org025.example.com",
+                        "98": "@org090.example.com",
+                        "99": "@org096.example.com"
+                    }
+                }
+            }
+        }
+    }
+}

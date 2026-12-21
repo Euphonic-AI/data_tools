@@ -1,0 +1,158 @@
+{
+    "apiVersion": "argoproj.io/v1alpha1",
+    "kind": "Workflow",
+    "metadata": {
+        "generateName": "Test 1",
+        "annotations": {
+            "description": ""
+        }
+    },
+    "spec": {
+        "onExit": "display-debug",
+        "ttlStrategy": {
+            "secondsAfterCompletion": 86400
+        },
+        "imagePullSecrets": [
+            {
+                "name": "github-argo"
+            }
+        ],
+        "arguments": {
+            "parameters": [
+                {
+                    "name": "base-image",
+                    "value": "example.com/common_core"
+                },
+                {
+                    "name": "config",
+                    "value": "{}"
+                },
+                {
+                    "name": "metadata",
+                    "value": "{}"
+                },
+                {
+                    "name": "logging_level",
+                    "value": "INFO"
+                }
+            ]
+        },
+        "volumeClaimTemplates": [
+            {
+                "metadata": {
+                    "name": "workdir"
+                },
+                "spec": {
+                    "accessModes": [
+                        "ReadWriteOnce"
+                    ],
+                    "resources": {
+                        "requests": {
+                            "storage": "1Gi"
+                        }
+                    }
+                }
+            }
+        ],
+        "entrypoint": "main",
+        "templates": [
+            {
+                "name": "display-debug",
+                "dag": {
+                    "tasks": [
+                        {
+                            "name": "display-debug",
+                            "templateRef": {
+                                "name": "eai-views",
+                                "template": "eai-debug"
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "name": "main",
+                "dag": {
+                    "tasks": [
+                        {
+                            "name": "gen_data",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\"parameters\": {\"dataframe_data_list\": {\"Message\": [\"Hello World\"]}}, \"input_sources\": {}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_generate_dataframe"
+                                    },
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[]"
+                                    }
+                                ]
+                            },
+                            "dependencies": []
+                        },
+                        {
+                            "name": "apply_calc",
+                            "templateRef": {
+                                "name": "eai-tools",
+                                "template": "eai-tools"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\"parameters\": {\"dataframe_column_name\": \"calc\", \"dataframe_formula\": \"1+1\"}, \"input_sources\": {\"input\": \"gen_data.output\"}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "transform_apply_formula"
+                                    },
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"gen_data\"]"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "gen_data"
+                            ]
+                        },
+                        {
+                            "name": "results",
+                            "templateRef": {
+                                "name": "eai-views",
+                                "template": "eai-report"
+                            },
+                            "arguments": {
+                                "parameters": [
+                                    {
+                                        "name": "config",
+                                        "value": "{\"parameters\": {}, \"input_sources\": {\"input\": \"apply_calc.output\"}}"
+                                    },
+                                    {
+                                        "name": "node_type",
+                                        "value": "export_output_artifacts"
+                                    },
+                                    {
+                                        "name": "dependencies",
+                                        "value": "[\"apply_calc\"]"
+                                    }
+                                ]
+                            },
+                            "dependencies": [
+                                "apply_calc"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

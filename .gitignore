@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environments and tooling
+.venv/
+.pdm-python
+.pdm-build/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Test and coverage output
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+tests/test_results/
+
+# Local runtime data written by the library
+.local_object_store/
+/tmp/
+/workflows/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+service-account*.json
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+pdm.toml
+.python-version

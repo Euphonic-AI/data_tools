@@ -1,0 +1,4 @@
+{
+    "input_sources": {"input1": "Load-firstname.output.csv", "input2": "Load-lastname.output.csv"},
+    "parameters": {}
+}
